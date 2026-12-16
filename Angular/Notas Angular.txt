@@ -209,3 +209,15 @@ La instalacion se realiza
 * a traves de la terminal con el siguiente comando npm install primeflex
 * cargar en el angulas.json en la parte de los styles lo siguiente "node_modules/primeflex/primeflex.css"
 
+
+***SECCION 15***
+1. Protección de rutas (CANACTIVATE Y CANLOAD)
+
+	GUARDS: Son servicios comun y corriente que se ocupan para implementar reglas de validacion en las rutas. 
+
+			Para crear se debe generar en cli ng g guard auth/guards/auth --skip-tests, al dar click te preguntara que elementos debe implementar, para ello seleccionamos el CanActivate y el CanLoad
+
+***SECCION 16***
+
+FORMULARIOS
+
