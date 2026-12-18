@@ -221,3 +221,54 @@ La instalacion se realiza
 
 FORMULARIOS
 
+1. Creacion de modulos necesarios
+	a) shared = ng g m shared (se implementa de manera global en la aplicacion)
+	b) sidemenu = ng g c shared/sidemenu --skiptest
+	c) template --routing = ng g m template --routing ( formularios basados en la proximacion conocidas por template)
+	d) reactive --routing = ng g m reactived --routing (Todo lo relacionado a los formularios reactivos)
+
+2. Creacion de componentes necesarios
+
+	a) Reactive
+		1) basicos = ng g c reactive/basicos --skip-tests -s
+		2) dinamicos = ng g c reactive/dinamicos --skip-tests -s
+		3) switches = ng gc reactive/switches --skip-tests -s (Para radios y checkboxes)
+
+
+3. Lazyload 
+	
+	Para realizar esto primero hay que definir las rutas en el app.routing.module y en sus componentes correspondientes: 
+
+	a) app.routing.module
+	const routes: Routes = [
+  		{
+    		path: 'template',
+    		loadChildren: () => import ('./template/template.module').then( m => m.TemplateModule )
+  		},
+  		{
+    		path:'reactive',
+    		loadChildren: () => import ('./reactive/reactive.module').then( m => m.ReactiveModule )
+  		},
+  		{
+    		path: '**',
+    		redirectTo: 'template'
+  		}
+	];
+
+	b) en cada uno de los componentes template y reactived
+	const routes: Routes = [
+		{
+  			path: '',
+  			children:[
+    			{ path: 'basicos', component: BasicosComponent },
+    			{ path: 'dinamicos', component: DinamicosComponent },
+    			{ path: 'switches', component: SwitchesComponent },
+    			{ path: '**', redirectTo: 'basicos' },
+  			]
+		}
+	];
+
+
+	TEMPLATE: (APROXIMACION POR TEMPLATE) Angular se encarga de manejar todo el formulario de manera automatica y que todo los cambios que uno realice lo haga  por el lado del HTML , quiere decir que todo la logica del formulario estara en el html directo ejmeplo en el basicos.componente.html
+
+	REACTIVE: La diferencia es que todo lo mas liviano este de lado del HTML y lo mas pesado se cree en el TS.
